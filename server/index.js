@@ -12,4 +12,4 @@ if (!userStore.load().users.length) {
   seed({ file }); console.log('Seeded isolated test user store:', file);
 }
 const port = Number(process.env.PORT) || 3000;
-createApp({ userStore, secureCookies: production }).listen(port, process.env.HOST || '127.0.0.1', () => console.log(`EISSS listening on http://127.0.0.1:${port}`));
+createApp({ userStore, secureCookies: production || process.env.COOKIE_SECURE === "1", trustProxy: process.env.TRUST_PROXY === "1" }).listen(port, process.env.HOST || '127.0.0.1', () => console.log(`EISSS listening on http://127.0.0.1:${port}`));

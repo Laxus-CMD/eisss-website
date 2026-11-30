@@ -13,7 +13,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
 // Only these files are readable without a session (they make up the login page).
 const PUBLIC_FILES = new Set(['/assets/css/login.css', '/assets/js/login.js', '/assets/img/logo.png', '/assets/img/favicon.png', '/assets/img/photos/power-station.jpg']);
 
-function createApp({ userStore, secureCookies = false, sessions, limiter } = {}) {
+function createApp({ userStore, secureCookies = false, trustProxy = false, sessions, limiter } = {}) {
   sessions = sessions || new SessionStore({ idleMs: 30 * 60e3, absoluteMs: 8 * 3600e3, rememberMs: 7 * 24 * 3600e3 });
   limiter = limiter || new RateLimiter({ max: 5, windowMs: 15 * 60e3 });
 
@@ -67,7 +67,8 @@ function createApp({ userStore, secureCookies = false, sessions, limiter } = {})
       const password = typeof body.password === 'string' ? body.password.slice(0, 256) : '';
       if (!username || !password) return json(res, 400, { error: 'Enter your username and password.' });
 
-      const keys = [`ip:${req.socket.remoteAddress}`, `user:${username.toLowerCase()}`];
+      const fwd = trustProxy ? String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() : '';
+      const keys = [`ip:${fwd || req.socket.remoteAddress}`, `user:${username.toLowerCase()}`];
       const wait = limiter.retryAfterSec(keys);
       if (wait) return json(res, 429, { error: `Too many attempts. Try again in ${Math.ceil(wait / 60)} minute(s).` }, { 'Retry-After': String(wait) });
 

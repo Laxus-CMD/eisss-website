@@ -1,0 +1,12 @@
+{
+  "name": "eisss-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EISSS website behind a server-side authenticated entrance",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/seed.js",
+    "test": "node --test test/"
+  }
+}

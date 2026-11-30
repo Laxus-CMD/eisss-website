@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | EISSS</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/login.css">
+</head>
+<body class="auth">
+
+<div class="auth-shell">
+  <!-- Brand panel -->
+  <aside class="auth-brand" aria-label="About EISSS">
+    <img class="auth-photo" src="/assets/img/photos/power-station.jpg" alt="" aria-hidden="true">
+    <div class="auth-grid" aria-hidden="true"></div>
+    <div class="auth-brand-inner">
+      <img class="auth-logo" src="/assets/img/logo.png" alt="EISSS" width="150" height="40">
+      <div class="auth-copy">
+        <p class="auth-kicker">Power utility consulting and engineering</p>
+        <h2>Technical competence for the power sector.</h2>
+        <p class="auth-lede">Controls, electrical, mechanical, asset optimization, machine protection and water treatment, delivered by engineers who know the plant.</p>
+      </div>
+      <dl class="auth-facts">
+        <div><dt>2012</dt><dd>Founded</dd></div>
+        <div><dt>5</dt><dd>Offices</dd></div>
+        <div><dt>6</dt><dd>Service lines</dd></div>
+      </dl>
+    </div>
+  </aside>
+
+  <!-- Form panel -->
+  <main class="auth-panel" id="main">
+    <div class="auth-card">
+      <img class="auth-logo-mobile" src="/assets/img/logo.png" alt="EISSS" width="130" height="35">
+      <header>
+        <p class="auth-eyebrow">Secure access</p>
+        <h1>Sign in to EISSS</h1>
+        <p class="auth-sub">Use the credentials issued to you by your administrator.</p>
+      </header>
+
+      <div class="auth-alert" id="alert" role="alert" aria-live="assertive" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4M8 11v.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span id="alert-text"></span>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field" data-field="username">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="username-err">
+          <p class="field-err" id="username-err" hidden>Enter your username.</p>
+        </div>
+
+        <div class="field" data-field="password">
+          <label for="password">Password</label>
+          <div class="pw">
+            <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="password-err">
+            <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password" aria-pressed="false">
+              <svg class="eye" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="slash" d="M3 17L17 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <p class="field-err" id="password-err" hidden>Enter your password.</p>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="remember" name="remember">
+          <span class="box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>Keep me signed in for 7 days</span>
+        </label>
+
+        <button class="auth-submit" id="submit" type="submit">
+          <span class="label">Sign in</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <p class="auth-foot">Access is restricted to authorized users. Activity is logged.</p>
+    </div>
+    <p class="auth-legal">&copy; 2026 Energy Integrated Systems and Support Services Inc.</p>
+  </main>
+</div>
+
+<script src="/assets/js/login.js"></script>
+</body>
+</html>

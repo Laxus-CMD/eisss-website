@@ -57,4 +57,16 @@
   } else {
     items.forEach(function (el) { el.classList.add('in'); });
   }
+
+  // Sign out: invalidate the server session, then return to the login page
+  var signout = document.getElementById('signout');
+  if (signout) {
+    fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
+      if (me) signout.title = 'Signed in as ' + me.username;
+    }).catch(function () {});
+    signout.addEventListener('click', function () {
+      signout.disabled = true;
+      fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).finally(function () { location.replace('/login'); });
+    });
+  }
 })();

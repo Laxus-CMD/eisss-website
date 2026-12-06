@@ -67,6 +67,7 @@ test('private pages and APIs are blocked without a session', async () => {
 test('login page and its assets are public; traversal is contained', async () => {
   assert.equal((await get('/login')).status, 200);
   assert.equal((await get('/assets/css/login.css')).status, 200);
+  assert.equal((await get('/assets/css/motion.css')).status, 200);
   const authed = cookieOf(await login('tester', TESTER_PW));
   for (const p of ['/assets/../server/auth.js', '/assets/%2e%2e/package.json', '/..%2fpackage.json']) {
     assert.equal((await get(p, authed)).status, 404, p);

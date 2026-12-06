@@ -18,11 +18,11 @@
   function showAlert(text) {
     alertText.textContent = text;
     alertBox.hidden = false;
-    alertBox.style.animation = 'none'; void alertBox.offsetWidth; alertBox.style.animation = '';
   }
   function busy(on) {
     submit.setAttribute('aria-busy', String(on));
     submit.disabled = on;
+    submit.querySelector('.label').textContent = on ? 'Signing in?' : 'Sign in';
   }
   // Only same-site relative paths are accepted as a post-login destination.
   function destination() {
@@ -44,6 +44,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (submit.disabled) return;
     var uBad = !user.value.trim(), pBad = !pass.value;
     setFieldError(user, uBad); setFieldError(pass, pBad);
     if (uBad || pBad) { (uBad ? user : pass).focus(); return; }

@@ -11,7 +11,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp' };
 
 // Only these files are readable without a session (they make up the login page).
-const PUBLIC_FILES = new Set(['/assets/css/login.css', '/assets/js/login.js', '/assets/img/logo.png', '/assets/img/favicon.png', '/assets/img/photos/power-station.jpg']);
+const PUBLIC_FILES = new Set(['/assets/css/motion.css', '/assets/css/login.css', '/assets/js/login.js', '/assets/img/logo.png', '/assets/img/favicon.png', '/assets/img/photos/power-station.jpg']);
 
 function createApp({ userStore, secureCookies = false, trustProxy = false, sessions, limiter } = {}) {
   sessions = sessions || new SessionStore({ idleMs: 30 * 60e3, absoluteMs: 8 * 3600e3, rememberMs: 7 * 24 * 3600e3 });

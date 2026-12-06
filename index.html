@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/motion.css">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -22,6 +23,9 @@
       <img src="assets/img/logo.png" alt="EISSS" width="168" height="45">
     </a>
 
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
     <nav class="nav" id="nav" aria-label="Primary">
       <ul class="nav-list">
         <li><a href="index.html" aria-current="page">Home</a></li>
@@ -53,74 +57,69 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#careers">Careers</a></li>
       </ul>
-      <a class="btn btn-navy nav-cta" href="#contact">Contact Us</a>
-      <button type="button" class="signout" id="signout" title="Signed in">Sign out</button>
+      <div class="nav-actions">
+        <a class="nav-cta" href="#contact">Contact Us <span aria-hidden="true">&#8599;</span></a>
+        <div class="account">
+          <button class="account-trigger" type="button" aria-expanded="false" aria-controls="account-panel">
+            Account
+            <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <div class="account-panel" id="account-panel">
+            <button type="button" class="signout" id="signout">Sign out</button>
+            <p class="account-feedback" role="status"></p>
+          </div>
+        </div>
+      </div>
     </nav>
-
-    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
-      <span></span><span></span>
-    </button>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="wrap">
-    <div class="hero-media">
-      <img src="assets/img/photos/stacks.jpg" alt="Thermal power station with cooling towers and stacks under a blue sky" fetchpriority="high">
-      <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-layout">
       <div class="hero-content">
         <p class="hero-kicker">Power Utility Consulting and Engineering Services</p>
-        <h1>Technical competence for the power sector.</h1>
-        <p class="hero-lede">At EISSS Inc., we will do our utmost in providing solutions to support the rising needs for technical competency and high-end services in the power sector.</p>
+        <h1><span>Engineering performance.</span> <span>Powering progress.</span></h1>
+        <p class="hero-lede">Delivering technical expertise and integrated engineering solutions for the Philippine power and industrial sectors.</p>
         <div class="hero-actions">
-          <a class="btn btn-white" href="#services">Explore our services</a>
-          <a class="btn-text-light" href="#about">About EISSS <span aria-hidden="true">→</span></a>
+          <a class="btn btn-white" href="#services">Explore our solutions</a>
+          <a class="btn-text-light" href="#about">Discover EISSS <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <div class="hero-card">
-        <p class="hero-card-label">Since 2012</p>
-        <p>Serving power generation, utility and industrial clients across the Philippines.</p>
+      <div class="hero-media">
+        <img src="assets/img/photos/stacks.jpg" alt="Thermal power station with cooling towers and stacks" fetchpriority="high">
       </div>
     </div>
-
-    <dl class="facts">
-      <div><dt>2012</dt><dd>Year founded</dd></div>
-      <div><dt>5</dt><dd>Offices across the Philippines</dd></div>
-      <div><dt>6</dt><dd>Engineering service lines</dd></div>
-      <div><dt>16</dt><dd>Power and industrial clients</dd></div>
-    </dl>
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section class="section about" id="about">
-  <div class="wrap about-grid">
-    <div class="about-head reveal">
-      <p class="eyebrow"><span class="num">01</span>Who we are</p>
-      <h2 class="display">Founded in 2012 to serve the growing operational needs of power companies.</h2>
+<section class="credibility" aria-labelledby="partner-heading">
+  <div class="wrap">
+    <div class="partners">
+      <h2 class="partners-label" id="partner-heading">Technology partners</h2>
+      <ul>
+        <li><img src="assets/img/partners/partner-emerson.svg_.png" alt="Emerson" loading="lazy"></li>
+        <li><img src="assets/img/partners/partner-curtiss-wright.png" alt="Curtiss-Wright" loading="lazy"></li>
+        <li><img src="assets/img/partners/partner-mistras.jpg" alt="Mistras" loading="lazy"></li>
+        <li><img src="assets/img/partners/partner-airflow-sciences-corp.jpg" alt="Airflow Sciences Corp" loading="lazy"></li>
+        <li><img src="assets/img/partners/partner-inficon.png" alt="Inficon" loading="lazy"></li>
+        <li><img src="assets/img/partners/partner-ecom.png" alt="ecom" loading="lazy"></li>
+        <li><img src="assets/img/partners/partner-bionetics.png" alt="Bionetics" loading="lazy"></li>
+        <li><img src="assets/img/partners/partner-trigon.png" alt="Trigon" loading="lazy"></li>
+        <li><img src="assets/img/partners/partner-alta-solutions.png" alt="Alta Solutions" loading="lazy"></li>
+      </ul>
     </div>
-    <div class="about-body reveal">
-      <p class="lead">We aim to alleviate the difficulty brought about by the shortage in knowledge and skill set in all aspects of operation in the power industry.</p>
-      <p>EISSS provides technical support to maximize the growth and operational potential of power utilities, bridging the gap between business potential and technical capability. From control system upgrades to boiler performance testing, our engineers work alongside plant teams to keep critical assets reliable, efficient and safe.</p>
-      <a class="link-arrow" href="#values">Our mission, vision and values</a>
-    </div>
-    <figure class="about-fig about-fig-a reveal">
-      <img src="assets/img/photos/power-station.jpg" alt="High-voltage switchyard at sunset" loading="lazy">
-    </figure>
-    <figure class="about-fig about-fig-b reveal">
-      <img src="assets/img/photos/machinery.jpg" alt="Electric motor with pressure gauges in a plant machinery room" loading="lazy">
-    </figure>
   </div>
 </section>
 
 <!-- ============ SERVICES ============ -->
 <section class="section services" id="services">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow"><span class="num">02</span>Services</p>
+    <div class="section-head">
+      <p class="eyebrow">Services</p>
       <div class="section-head-row">
         <h2 class="display">Six disciplines, one integrated support partner.</h2>
         <p class="section-note">Plant-wide engineering services for power generation and industrial facilities, delivered by specialists who know your equipment.</p>
@@ -128,10 +127,10 @@
     </div>
 
     <div class="svc-grid">
-      <article class="svc svc-lg reveal">
+      <article class="svc svc-feature">
         <div class="svc-img"><img src="assets/img/photos/control-gauges.jpg" alt="Control panels with gauges and indicator lights" loading="lazy"></div>
         <div class="svc-body">
-          <p class="svc-num">01</p>
+          <span class="svc-index" aria-hidden="true">01</span>
           <h3>Controls System and Automation</h3>
           <p>Distributed Control System (DCS) upgrade and retrofit, maintenance, commissioning, alarm management, control tuning, simulators and training.</p>
           <ul class="tags">
@@ -140,10 +139,10 @@
         </div>
       </article>
 
-      <article class="svc reveal">
+      <article class="svc">
         <div class="svc-img"><img src="assets/img/photos/transformer.jpg" alt="Power transformer in an electrical substation" loading="lazy"></div>
         <div class="svc-body">
-          <p class="svc-num">02</p>
+          <span class="svc-index" aria-hidden="true">02</span>
           <h3>Electrical</h3>
           <p>Low and medium voltage assessment covering grounding, system protection, design, engineering and installation.</p>
           <ul class="tags">
@@ -152,10 +151,10 @@
         </div>
       </article>
 
-      <article class="svc reveal">
+      <article class="svc">
         <div class="svc-img"><img src="assets/img/photos/eisss-hero.jpg" alt="Industrial plant with pipe racks and process towers" loading="lazy"></div>
         <div class="svc-body">
-          <p class="svc-num">03</p>
+          <span class="svc-index" aria-hidden="true">03</span>
           <h3>Mechanical</h3>
           <p>Boiler testing and diagnostics, plant performance and efficiency testing, combustion optimization and steam turbine testing.</p>
           <ul class="tags">
@@ -164,10 +163,10 @@
         </div>
       </article>
 
-      <article class="svc reveal">
+      <article class="svc">
         <div class="svc-img"><img src="assets/img/photos/control-monitors.jpg" alt="Control room console with indicator panel" loading="lazy"></div>
         <div class="svc-body">
-          <p class="svc-num">04</p>
+          <span class="svc-index" aria-hidden="true">04</span>
           <h3>Asset Optimization &amp; Digitalization</h3>
           <p>Simulation, computational fluid dynamics and digital monitoring tools that improve combustion and asset performance.</p>
           <ul class="tags">
@@ -176,10 +175,10 @@
         </div>
       </article>
 
-      <article class="svc reveal">
+      <article class="svc">
         <div class="svc-img"><img src="assets/img/photos/pipes.jpg" alt="Cutaway of turbomachinery showing internal flow paths" loading="lazy"></div>
         <div class="svc-body">
-          <p class="svc-num">05</p>
+          <span class="svc-index" aria-hidden="true">05</span>
           <h3>Machine Protection System</h3>
           <p>Turbine protection and condition monitoring, including vibration testing and diagnostics.</p>
           <ul class="tags">
@@ -188,10 +187,10 @@
         </div>
       </article>
 
-      <article class="svc svc-wide reveal">
+      <article class="svc svc-feature">
         <div class="svc-img"><img src="assets/img/photos/water.jpg" alt="Aerial view of water treatment clarifiers and aeration basins" loading="lazy"></div>
         <div class="svc-body">
-          <p class="svc-num">06</p>
+          <span class="svc-index" aria-hidden="true">06</span>
           <h3>Water Treatment</h3>
           <p>Boiler chemical cleaning and reverse osmosis systems that protect equipment and keep plant water within specification.</p>
           <ul class="tags">
@@ -204,17 +203,44 @@
   </div>
 </section>
 
+<section class="section industries" id="industries" aria-labelledby="industries-heading">
+  <div class="wrap">
+    <p class="eyebrow">Industries</p>
+    <h2 class="display" id="industries-heading">Where we work</h2>
+    <div class="industry-grid">
+      <figure>
+        <img src="assets/img/photos/power-station.jpg" alt="" loading="lazy">
+        <figcaption><h3>Power generation</h3><p>Plant engineering, controls and performance support.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/photos/transformer.jpg" alt="" loading="lazy">
+        <figcaption><h3>Utilities</h3><p>Electrical systems, automation and operational support.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/photos/machinery.jpg" alt="" loading="lazy">
+        <figcaption><h3>Industrial facilities</h3><p>Mechanical systems, asset optimization and water treatment.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ============ PRODUCTS ============ -->
 <section class="section products" id="products">
   <div class="wrap products-grid">
-    <div class="products-head reveal">
-      <p class="eyebrow"><span class="num">03</span>Products</p>
+    <div class="products-head">
+      <p class="eyebrow">Products</p>
       <h2 class="display">Technology from global manufacturers.</h2>
       <p class="section-note">EISSS offers product lines from established international manufacturers, backed by local engineering support for selection, installation and commissioning.</p>
       <a class="btn btn-navy" href="#contact">Request product information</a>
     </div>
-    <ul class="product-list reveal">
-      <li>
+    <div class="product-directory">
+      <div class="product-search" hidden>
+        <label for="product-query">Find a product line</label>
+        <input id="product-query" type="search" autocomplete="off" aria-controls="product-list" placeholder="Search manufacturers or products">
+        <p class="product-results" role="status"></p>
+      </div>
+      <ul class="product-list" id="product-list">
+      <li id="product-airflow-sciences">
         <img src="assets/img/partners/partner-airflow-sciences-corp.jpg" alt="" loading="lazy">
         <span class="pl-name">Airflow Sciences</span>
         <a class="pl-link" href="#contact">Inquire</a>
@@ -224,34 +250,64 @@
         <span class="pl-name">Bionetics <small>Flow measurement instruments · DMA</small></span>
         <a class="pl-link" href="https://intekflow.com/flow-measurement-instruments/" target="_blank" rel="noopener">Visit</a>
       </li>
-      <li>
+      <li id="product-curtiss-wright">
         <img src="assets/img/partners/partner-curtiss-wright.png" alt="" loading="lazy">
         <span class="pl-name">Curtiss-Wright</span>
         <a class="pl-link" href="#contact">Inquire</a>
       </li>
-      <li>
+      <li id="product-ecom">
         <img src="assets/img/partners/partner-ecom.png" alt="" loading="lazy">
         <span class="pl-name">ecom</span>
         <a class="pl-link" href="#contact">Inquire</a>
       </li>
-      <li>
+      <li id="product-emerson">
         <img src="assets/img/partners/partner-emerson.svg_.png" alt="" loading="lazy">
         <span class="pl-name">Emerson</span>
         <a class="pl-link" href="#contact">Inquire</a>
       </li>
-      <li>
+      <li id="product-mistras">
         <img src="assets/img/partners/partner-mistras.jpg" alt="" loading="lazy">
         <span class="pl-name">Mistras</span>
         <a class="pl-link" href="#contact">Inquire</a>
       </li>
     </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-head">
+      <p class="eyebrow">Who we are</p>
+      <h2 class="display">Founded in 2012 to serve the growing operational needs of power companies.</h2>
+    </div>
+    <div class="about-body">
+      <p class="lead">We aim to alleviate the difficulty brought about by the shortage in knowledge and skill set in all aspects of operation in the power industry.</p>
+      <p>EISSS provides technical support to maximize the growth and operational potential of power utilities, bridging the gap between business potential and technical capability. From control system upgrades to boiler performance testing, our engineers work alongside plant teams to keep critical assets reliable, efficient and safe.</p>
+      <a class="link-arrow" href="#values">Our mission, vision and values</a>
+    </div>
+    <figure class="about-fig about-fig-a">
+      <img src="assets/img/photos/power-station.jpg" alt="High-voltage switchyard at sunset" loading="lazy">
+    </figure>
+    <figure class="about-fig about-fig-b">
+      <img src="assets/img/photos/machinery.jpg" alt="Electric motor with pressure gauges in a plant machinery room" loading="lazy">
+    </figure>
+  </div>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>2012</dt><dd>Year founded</dd></div>
+      <div><dt>5</dt><dd>Offices across the Philippines</dd></div>
+      <div><dt>6</dt><dd>Engineering service lines</dd></div>
+      <div><dt>16</dt><dd>Power and industrial clients</dd></div>
+    </dl>
   </div>
 </section>
 
 <!-- ============ MISSION BAND ============ -->
 <section class="band" id="values">
   <div class="wrap">
-    <div class="band-media reveal">
+    <div class="band-media">
       <img src="assets/img/photos/plant-red.jpg" alt="Power station with red and white stacks beside a river" loading="lazy">
       <blockquote>
         <p class="eyebrow light">Our mission</p>
@@ -260,17 +316,17 @@
     </div>
 
     <div class="mvv">
-      <div class="reveal">
+      <div>
         <h3>Vision</h3>
         <p>A leading solution provider of innovative products and services in the power and water industry.</p>
       </div>
-      <div class="reveal">
+      <div>
         <h3>Values</h3>
         <ul class="values">
           <li>Quality Service</li><li>Energetic</li><li>Commitment</li><li>Competence</li><li>Equitable Dealing with Stakeholders</li>
         </ul>
       </div>
-      <div class="reveal">
+      <div>
         <h3>Policies</h3>
         <p>Our commitments to quality, safety, health and the environment are set out in our corporate policies.</p>
         <ul class="doc-links">
@@ -285,14 +341,14 @@
 <!-- ============ CLIENTS & PARTNERS ============ -->
 <section class="section clients" id="clients">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow"><span class="num">04</span>Clients</p>
+    <div class="section-head">
+      <p class="eyebrow">Clients</p>
       <div class="section-head-row">
         <h2 class="display">Trusted by power producers across the Philippines.</h2>
         <p class="section-note">Generation companies, utilities and industrial operators rely on EISSS for engineering support at their plants.</p>
       </div>
     </div>
-    <ul class="logo-wall reveal">
+    <ul class="logo-wall">
       <li><img src="assets/img/clients/client-aboitiz-power.png" alt="Aboitiz Power" loading="lazy"></li>
       <li><img src="assets/img/clients/client-san-miguel-global-power.jpg" alt="San Miguel Global Power" loading="lazy"></li>
       <li><img src="assets/img/clients/client-team-energy.png" alt="Team Energy" loading="lazy"></li>
@@ -311,36 +367,22 @@
       <li><img src="assets/img/clients/client-pearl-energy.png" alt="Pearl Energy" loading="lazy"></li>
     </ul>
 
-    <div class="partners reveal">
-      <p class="partners-label">Technology partners</p>
-      <ul>
-        <li><img src="assets/img/partners/partner-emerson.svg_.png" alt="Emerson" loading="lazy"></li>
-        <li><img src="assets/img/partners/partner-curtiss-wright.png" alt="Curtiss-Wright" loading="lazy"></li>
-        <li><img src="assets/img/partners/partner-mistras.jpg" alt="Mistras" loading="lazy"></li>
-        <li><img src="assets/img/partners/partner-airflow-sciences-corp.jpg" alt="Airflow Sciences Corp" loading="lazy"></li>
-        <li><img src="assets/img/partners/partner-inficon.png" alt="Inficon" loading="lazy"></li>
-        <li><img src="assets/img/partners/partner-ecom.png" alt="ecom" loading="lazy"></li>
-        <li><img src="assets/img/partners/partner-bionetics.png" alt="Bionetics" loading="lazy"></li>
-        <li><img src="assets/img/partners/partner-trigon.png" alt="Trigon" loading="lazy"></li>
-        <li><img src="assets/img/partners/partner-alta-solutions.png" alt="Alta Solutions" loading="lazy"></li>
-      </ul>
-    </div>
   </div>
 </section>
 
 <!-- ============ OFFICES ============ -->
 <section class="section offices" id="offices">
   <div class="wrap offices-grid">
-    <figure class="offices-fig reveal">
+    <figure class="offices-fig">
       <img src="assets/img/office-sta-rosa-v2.jpg" alt="EISSS head office building in Santa Rosa City, Laguna" loading="lazy">
       <figcaption>Head office, Santa Rosa City, Laguna</figcaption>
     </figure>
     <div class="offices-body">
-      <div class="reveal">
-        <p class="eyebrow"><span class="num">05</span>Offices</p>
+      <div>
+        <p class="eyebrow">Offices</p>
         <h2 class="display">Close to the plants we support.</h2>
       </div>
-      <ol class="office-list reveal">
+      <ol class="office-list">
         <li>
           <h3>Santa Rosa <span>Head Office</span></h3>
           <p>Block C4 Lot 9 Villa Caceres, Commercial Dila, Santa Rosa City, Laguna 4026</p>
@@ -371,8 +413,8 @@
 <!-- ============ CAREERS ============ -->
 <section class="section careers" id="careers">
   <div class="wrap careers-grid">
-    <div class="careers-body reveal">
-      <p class="eyebrow"><span class="num">06</span>Careers</p>
+    <div class="careers-body">
+      <p class="eyebrow">Careers</p>
       <h2 class="display">Build your engineering career in the power industry.</h2>
       <p class="section-note">Join a team that works hands-on with the country's power plants, from design and testing through commissioning.</p>
 
@@ -392,7 +434,7 @@
         </div>
       </div>
     </div>
-    <figure class="careers-fig reveal">
+    <figure class="careers-fig">
       <img src="assets/img/photos/engineer.jpg" alt="Engineer in a hard hat standing beside an electrical panel" loading="lazy">
     </figure>
   </div>
@@ -401,8 +443,8 @@
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact">
   <div class="wrap contact-grid">
-    <div class="contact-info reveal">
-      <p class="eyebrow"><span class="num">07</span>Contact Us</p>
+    <div class="contact-info">
+      <p class="eyebrow">Contact Us</p>
       <h2 class="display">Tell us what your plant needs.</h2>
       <p class="section-note">Feel free to contact us with any query. Our engineers will respond with the right specialist for your requirement.</p>
       <dl class="contact-list">
@@ -412,7 +454,7 @@
       </dl>
     </div>
 
-    <form class="contact-form reveal" action="mailto:info@energyiserve.com" method="post" enctype="text/plain">
+    <form class="contact-form " action="mailto:info@energyiserve.com" method="post" enctype="text/plain">
       <div class="field-row">
         <label>First name<input name="First name" required autocomplete="given-name"></label>
         <label>Last name<input name="Last name" required autocomplete="family-name"></label>
@@ -423,7 +465,7 @@
       </div>
       <label>Subject<input name="Subject" required></label>
       <label>Message<textarea name="Message" rows="5" required></textarea></label>
-      <button class="btn btn-red" type="submit">Send message</button>
+      <button class="btn btn-red" type="submit">Open email draft</button>
     </form>
   </div>
 </section>

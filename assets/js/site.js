@@ -21,6 +21,7 @@
     var panel = document.getElementById(button.getAttribute('aria-controls'));
     (button === toggle ? panel : button.parentElement).classList.toggle('open', open);
     button.setAttribute('aria-expanded', String(open));
+    if (button === toggle) button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     panel.inert = !open && (button !== toggle || !desktop.matches);
   }
 
@@ -160,6 +161,56 @@
   query.addEventListener('input', filterProducts);
   filterProducts();
 
+  // Product portfolio popup (placeholder content)
+  var PORTFOLIO = {
+    'airflow-sciences': { name: 'Airflow Sciences', summary: 'Flow modelling and diagnostic services for power and industrial plants.', items: [['Flow modelling', 'Placeholder description of the offering.'], ['Field testing', 'Placeholder description of the offering.'], ['Performance studies', 'Placeholder description of the offering.']] },
+    'bionetics': { name: 'Bionetics', summary: 'Flow measurement instruments and district metered area solutions.', items: [['Flow measurement instruments', 'Placeholder description of the offering.'], ['DMA solutions', 'Placeholder description of the offering.'], ['Accessories & support', 'Placeholder description of the offering.']] },
+    'curtiss-wright': { name: 'Curtiss-Wright', summary: 'Engineered products and services for power generation.', items: [['Product line 01', 'Placeholder description of the offering.'], ['Product line 02', 'Placeholder description of the offering.'], ['Product line 03', 'Placeholder description of the offering.']] },
+    'ecom': { name: 'ecom', summary: 'Portable analysis instruments for emissions and combustion.', items: [['Portable analyzers', 'Placeholder description of the offering.'], ['Accessories', 'Placeholder description of the offering.'], ['Service & calibration', 'Placeholder description of the offering.']] },
+    'emerson': { name: 'Emerson', summary: 'Automation technology and software for process and power plants.', items: [['Control systems', 'Placeholder description of the offering.'], ['Measurement & instrumentation', 'Placeholder description of the offering.'], ['Valves & actuation', 'Placeholder description of the offering.']] },
+    'mistras': { name: 'Mistras', summary: 'Asset protection and non-destructive testing solutions.', items: [['Inspection services', 'Placeholder description of the offering.'], ['Monitoring systems', 'Placeholder description of the offering.'], ['Engineering analysis', 'Placeholder description of the offering.']] }
+  };
+  var dialog = document.getElementById('product-dialog');
+  if (dialog && typeof dialog.showModal === 'function') {
+    var grid = document.getElementById('pd-grid');
+    var opener = null;
+    function openPortfolio(button) {
+      var data = PORTFOLIO[button.dataset.product];
+      if (!data) return;
+      var row = button.closest('li');
+      var logo = document.getElementById('pd-logo');
+      var visit = document.getElementById('pd-visit');
+      var external = row.querySelector('.pl-link[target]');
+      logo.src = row.querySelector('img').src;
+      logo.alt = data.name + ' logo';
+      document.getElementById('pd-title').textContent = data.name;
+      document.getElementById('pd-summary').textContent = data.summary;
+      grid.textContent = '';
+      data.items.forEach(function (item) {
+        var li = document.createElement('li');
+        li.innerHTML = '<div class="pd-thumb" aria-hidden="true">Image</div><h3></h3><p></p>';
+        li.querySelector('h3').textContent = item[0];
+        li.querySelector('p').textContent = item[1];
+        grid.appendChild(li);
+      });
+      visit.hidden = !external;
+      if (external) visit.href = external.href;
+      opener = button;
+      dialog.showModal();
+    }
+    document.getElementById('product-list').addEventListener('click', function (event) {
+      var button = event.target.closest('.pl-view');
+      if (button) openPortfolio(button);
+    });
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog || event.target.closest('.pd-close')) dialog.close();
+      else if (event.target.closest('#pd-inquire')) dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+      if (opener) opener.focus();
+    });
+  }
+
   // Reveal on scroll
   var items = document.querySelectorAll('.svc');
   if ('IntersectionObserver' in window) {
@@ -199,7 +250,7 @@
     signout.addEventListener('click', function () {
       var feedback = document.querySelector('.account-feedback');
       signout.disabled = true;
-      signout.textContent = 'Signing out?';
+      signout.textContent = 'Signing out…';
       feedback.textContent = '';
       fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).then(function (response) {
         if (!response.ok && response.status !== 401) throw new Error('Sign-out failed');

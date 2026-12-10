@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showroom | EISSS Technology Portfolio</title>
+<meta name="description" content="The EISSS product showroom: technology from international manufacturers, supported by local engineering.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/showroom.css">
+</head>
+<body class="sr">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="EISSS home"><img src="assets/img/logo.png" alt="EISSS" width="168" height="45"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="showroom" aria-current="page">Showroom</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#careers">Careers</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="nav-cta" href="#consult">Contact Us <span aria-hidden="true">&#8599;</span></a>
+        <div class="account">
+          <button class="account-trigger" type="button" aria-expanded="false" aria-controls="account-panel">Account
+            <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <div class="account-panel" id="account-panel">
+            <button type="button" class="signout" id="signout">Sign out</button>
+            <p class="account-feedback" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div id="sr-home">
+
+<!-- I · HERO -->
+<section class="sr-hero" aria-labelledby="sr-hero-title">
+  <p class="sr-tag sr-tag-tl"><span class="sr-mask">EISSS / Technology Portfolio</span></p>
+  <p class="sr-tag sr-tag-tr"><span class="sr-mask">01 / Product Showroom</span></p>
+  <h1 class="sr-giant" id="sr-hero-title"><span class="sr-giant-in">Technology.</span></h1>
+  <figure class="sr-plate">
+    <img src="assets/img/photos/machinery.jpg" alt="Industrial motor with pressure gauges in a plant room" width="2200" height="1571" fetchpriority="high">
+    <figcaption>Fig. 01 &mdash; Plant equipment</figcaption>
+  </figure>
+  <p class="sr-tag sr-tag-bl"><span class="sr-mask">Engineered for performance.<br>Industrial excellence.</span></p>
+  <div class="sr-hero-actions">
+    <a class="sr-btn sr-btn-solid" href="#collection">Explore Portfolio</a>
+    <a class="sr-btn" href="#consult">Discuss Your Requirements</a>
+  </div>
+  <a class="sr-scroll" href="#exhibition" aria-label="Scroll to categories"><span></span>Scroll</a>
+</section>
+
+<!-- II · CATEGORY STRIP -->
+<section class="sr-strip" id="exhibition" aria-labelledby="sr-strip-h">
+  <h2 class="sr-visually" id="sr-strip-h">Product categories</h2>
+  <ul class="sr-cats" id="sr-cats" aria-live="polite"><li class="sr-cat-skel"></li><li class="sr-cat-skel"></li><li class="sr-cat-skel"></li><li class="sr-cat-skel"></li></ul>
+</section>
+
+<!-- III · EDITORIAL -->
+<section class="sr-editorial" aria-labelledby="sr-ed-h">
+  <div class="sr-ed-media"><img src="assets/img/photos/power-station.jpg" alt="Power station with cooling structures at dusk" loading="lazy" width="2200" height="1467"></div>
+  <div class="sr-ed-copy">
+    <p class="sr-kicker">02 / Capability</p>
+    <h2 id="sr-ed-h" class="sr-ed-h"><span>Precision</span> <span>in every</span> <span>system.</span></h2>
+    <p class="sr-ed-p">Technology from established manufacturers, specified, installed and commissioned by EISSS engineers in the Philippines.</p>
+    <a class="sr-link" href="index.html#services">Our engineering services <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- IV · COLLECTION -->
+<section class="sr-collection" id="collection" aria-labelledby="sr-col-h">
+  <div class="wrap">
+    <div class="sr-col-head">
+      <p class="sr-kicker">03 / Collection</p>
+      <h2 id="sr-col-h" class="sr-display">The Technology Collection</h2>
+      <p class="sr-count"><span id="sr-count">&ndash;</span> <span id="sr-count-label">product lines</span></p>
+    </div>
+    <div class="sr-filters" role="group" aria-label="Filter the collection">
+      <label class="sr-search"><span>Search</span><input id="sr-q" type="search" autocomplete="off" placeholder="Name or manufacturer"></label>
+      <div class="sr-chips" id="sr-chips" role="group" aria-label="Category"></div>
+      <p class="sr-draft">Classifications are provisional pending EISSS confirmation.</p>
+    </div>
+    <p class="sr-status" id="sr-status" role="status"></p>
+    <ul class="sr-grid" id="sr-grid" aria-busy="true"></ul>
+    <div class="sr-empty" id="sr-empty" hidden>
+      <p>No product lines match your search.</p>
+      <button type="button" class="sr-btn" id="sr-reset">Clear filters</button>
+    </div>
+    <div class="sr-error" id="sr-error" hidden>
+      <p id="sr-error-msg">The collection could not be loaded.</p>
+      <button type="button" class="sr-btn sr-btn-solid" id="sr-retry">Try again</button>
+    </div>
+  </div>
+</section>
+
+<!-- V · SPOTLIGHT -->
+<section class="sr-spot" id="spotlight" aria-labelledby="sr-spot-h"></section>
+
+</div><!-- /#sr-home -->
+
+<!-- VI · PRODUCT DETAIL -->
+<article class="sr-detail" id="sr-detail" hidden></article>
+
+<!-- VII · CONSULTATION -->
+<section class="sr-consult" id="consult" aria-labelledby="sr-cons-h">
+  <div class="wrap sr-cons-grid">
+    <div>
+      <p class="sr-kicker light">04 / Consultation</p>
+      <h2 class="sr-display" id="sr-cons-h">Let&rsquo;s engineer your next solution.</h2>
+      <p class="sr-cons-p">Tell us what you are working on. The form opens a pre-filled email to the EISSS technical team; nothing is sent until you send it.</p>
+      <ul class="sr-cons-links">
+        <li><a href="index.html#contact">Contact our technical team</a></li>
+        <li><a href="index.html#offices">EISSS offices</a></li>
+      </ul>
+    </div>
+    <form class="sr-form" id="sr-form" action="mailto:info@energyiserve.com" method="post" enctype="text/plain">
+      <div class="sr-row">
+        <label>Name<input name="Name" required autocomplete="name"></label>
+        <label>Company<input name="Company" autocomplete="organization"></label>
+      </div>
+      <div class="sr-row">
+        <label>Email<input type="email" name="Email" required autocomplete="email"></label>
+        <label>Phone <span class="opt">Optional</span><input type="tel" name="Phone" autocomplete="tel"></label>
+      </div>
+      <label>Selected product<select name="Product" id="sr-product"><option value="">General enquiry</option></select></label>
+      <label>Industrial application<input name="Application"></label>
+      <label>Technical requirements<textarea name="Requirements" rows="4" required></textarea></label>
+      <div class="sr-form-actions">
+        <button class="sr-btn sr-btn-solid" type="submit" data-intent="Discuss requirements">Open email draft</button>
+        <button class="sr-btn" type="submit" data-intent="Request a quotation">Request a quotation</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="sr-footer">
+  <div class="wrap"><p>&copy; EISSS &mdash; Energy Integrated Systems and Support Services Inc.</p><a href="index.html">Back to main site</a></div>
+</footer>
+
+<script src="assets/js/showroom.js"></script>
+</body>
+</html>

@@ -54,6 +54,7 @@
             </div>
           </div>
         </li>
+        <li><a href="showroom">Showroom</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#careers">Careers</a></li>
       </ul>
@@ -243,37 +244,58 @@
       <li id="product-airflow-sciences">
         <img src="assets/img/partners/partner-airflow-sciences-corp.jpg" alt="" loading="lazy">
         <span class="pl-name">Airflow Sciences</span>
-        <a class="pl-link" href="#contact">Inquire</a>
+        <span class="pl-actions"><button type="button" class="pl-view" data-product="airflow-sciences" aria-haspopup="dialog">Portfolio</button><a class="pl-link" href="#contact">Inquire</a></span>
       </li>
       <li>
         <img src="assets/img/partners/partner-bionetics.png" alt="" loading="lazy">
         <span class="pl-name">Bionetics <small>Flow measurement instruments · DMA</small></span>
-        <a class="pl-link" href="https://intekflow.com/flow-measurement-instruments/" target="_blank" rel="noopener">Visit</a>
+        <span class="pl-actions"><button type="button" class="pl-view" data-product="bionetics" aria-haspopup="dialog">Portfolio</button><a class="pl-link" href="https://intekflow.com/flow-measurement-instruments/" target="_blank" rel="noopener">Visit</a></span>
       </li>
       <li id="product-curtiss-wright">
         <img src="assets/img/partners/partner-curtiss-wright.png" alt="" loading="lazy">
         <span class="pl-name">Curtiss-Wright</span>
-        <a class="pl-link" href="#contact">Inquire</a>
+        <span class="pl-actions"><button type="button" class="pl-view" data-product="curtiss-wright" aria-haspopup="dialog">Portfolio</button><a class="pl-link" href="#contact">Inquire</a></span>
       </li>
       <li id="product-ecom">
         <img src="assets/img/partners/partner-ecom.png" alt="" loading="lazy">
         <span class="pl-name">ecom</span>
-        <a class="pl-link" href="#contact">Inquire</a>
+        <span class="pl-actions"><button type="button" class="pl-view" data-product="ecom" aria-haspopup="dialog">Portfolio</button><a class="pl-link" href="#contact">Inquire</a></span>
       </li>
       <li id="product-emerson">
         <img src="assets/img/partners/partner-emerson.svg_.png" alt="" loading="lazy">
         <span class="pl-name">Emerson</span>
-        <a class="pl-link" href="#contact">Inquire</a>
+        <span class="pl-actions"><button type="button" class="pl-view" data-product="emerson" aria-haspopup="dialog">Portfolio</button><a class="pl-link" href="#contact">Inquire</a></span>
       </li>
       <li id="product-mistras">
         <img src="assets/img/partners/partner-mistras.jpg" alt="" loading="lazy">
         <span class="pl-name">Mistras</span>
-        <a class="pl-link" href="#contact">Inquire</a>
+        <span class="pl-actions"><button type="button" class="pl-view" data-product="mistras" aria-haspopup="dialog">Portfolio</button><a class="pl-link" href="#contact">Inquire</a></span>
       </li>
     </ul>
     </div>
   </div>
 </section>
+
+<!-- ============ PRODUCT PORTFOLIO POPUP (placeholder content) ============ -->
+<dialog class="product-dialog" id="product-dialog" aria-labelledby="pd-title">
+  <div class="pd-panel">
+    <button type="button" class="pd-close" aria-label="Close product portfolio">&times;</button>
+    <header class="pd-head">
+      <span class="pd-logo"><img id="pd-logo" src="" alt=""></span>
+      <div>
+        <p class="eyebrow">Product portfolio</p>
+        <h2 id="pd-title"></h2>
+        <p id="pd-summary" class="pd-summary"></p>
+      </div>
+    </header>
+    <p class="pd-draft">Placeholder content &mdash; product details to be supplied.</p>
+    <ul class="pd-grid" id="pd-grid"></ul>
+    <footer class="pd-foot">
+      <a class="btn btn-navy" id="pd-inquire" href="#contact">Request product information</a>
+      <a class="pd-visit" id="pd-visit" href="#" target="_blank" rel="noopener" hidden>Visit manufacturer site</a>
+    </footer>
+  </div>
+</dialog>
 
 <!-- ============ ABOUT ============ -->
 <section class="section about" id="about">
@@ -338,35 +360,37 @@
   </div>
 </section>
 
-<!-- ============ CLIENTS & PARTNERS ============ -->
-<section class="section clients" id="clients">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Clients</p>
-      <div class="section-head-row">
-        <h2 class="display">Trusted by power producers across the Philippines.</h2>
-        <p class="section-note">Generation companies, utilities and industrial operators rely on EISSS for engineering support at their plants.</p>
+<!-- ============ CLIENTS ============ -->
+<section class="clients" id="clients" aria-labelledby="clients-heading">
+  <div class="clients-hero">
+    <img class="clients-photo" src="assets/img/photos/eisss-hero.jpg" alt="" width="1904" height="571" loading="lazy" decoding="async">
+    <div class="wrap clients-layout">
+      <div class="clients-intro">
+        <p class="eyebrow light clients-label">Clients</p>
+        <h2 class="display" id="clients-heading">Trusted by power producers across the Philippines.</h2>
+        <p class="clients-note">EISSS provides plant engineering support to power producers, utilities, and industrial operators.</p>
+      </div>
+      <div class="client-panel">
+        <ul class="client-logos" aria-label="Client companies">
+        <li style="--lw: 140"><img src="assets/img/clients/client-aboitiz-power.png" alt="Aboitiz Power" width="590" height="131" loading="lazy" decoding="async"></li>
+        <li style="--lw: 120"><img class="logo-matte" src="assets/img/clients/client-san-miguel-global-power.jpg" alt="San Miguel Global Power" width="1280" height="720" loading="lazy" decoding="async"></li>
+        <li style="--lw: 128"><img src="assets/img/clients/client-team-energy.png" alt="TeaM Energy" width="585" height="306" loading="lazy" decoding="async"></li>
+        <li style="--lw: 142"><img src="assets/img/clients/client-semirara.png" alt="Semirara Mining and Power Corporation" width="1649" height="559" loading="lazy" decoding="async"></li>
+        <li style="--lw: 147"><img src="assets/img/clients/client-gnpower-dinginin-3.png" alt="GNPower Dinginin Ltd. Co." width="426" height="102" loading="lazy" decoding="async"></li>
+        <li style="--lw: 145"><img src="assets/img/clients/client-gnpower-kauswagan.png" alt="GNPower Kauswagan Ltd. Co." width="426" height="95" loading="lazy" decoding="async"></li>
+        <li style="--lw: 118"><img class="logo-matte" src="assets/img/clients/client-quezon-power-ltd.jpg" alt="Quezon Power (Philippines), Limited Co." width="500" height="292" loading="lazy" decoding="async"></li>
+        <li style="--lw: 108"><img src="assets/img/clients/client-gmec.png" alt="GMEC" width="696" height="290" loading="lazy" decoding="async"></li>
+        <li style="--lw: 110"><img class="logo-matte" src="assets/img/clients/client-cbk.png" alt="CBK Power Company Limited" width="255" height="94" loading="lazy" decoding="async"></li>
+        <li style="--lw: 56"><img src="assets/img/clients/client-minergy.png" alt="Minergy" width="300" height="357" loading="lazy" decoding="async"></li>
+        <li style="--lw: 122"><img class="logo-matte" src="assets/img/clients/client-trafigura.png" alt="Trafigura" width="2560" height="895" loading="lazy" decoding="async"></li>
+        <li style="--lw: 100"><img src="assets/img/clients/client-fdc.png" alt="FDC Utilities, Inc." width="185" height="88" loading="lazy" decoding="async"></li>
+        <li style="--lw: 84"><img class="logo-matte" src="assets/img/clients/client-prime-energy.jpg" alt="Prime Energy" width="200" height="200" loading="lazy" decoding="async"></li>
+        <li style="--lw: 140"><img class="logo-matte" src="assets/img/clients/client-palm-concepcion-power-corp.jpg" alt="Palm Concepcion Power Corporation" width="485" height="104" loading="lazy" decoding="async"></li>
+        <li style="--lw: 110"><img class="logo-matte" src="assets/img/clients/client-asian-terminals-inc.jpg" alt="Asian Terminals Incorporated" width="474" height="227" loading="lazy" decoding="async"></li>
+        <li style="--lw: 148"><img src="assets/img/clients/client-pearl-energy.png" alt="Pearl Energy Philippines Operating, Inc." width="783" height="150" loading="lazy" decoding="async"></li>
+        </ul>
       </div>
     </div>
-    <ul class="logo-wall">
-      <li><img src="assets/img/clients/client-aboitiz-power.png" alt="Aboitiz Power" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-san-miguel-global-power.jpg" alt="San Miguel Global Power" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-team-energy.png" alt="Team Energy" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-semirara.png" alt="Semirara" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-gnpower-dinginin-3.png" alt="GNPower Dinginin" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-gnpower-kauswagan.png" alt="GNPower Kauswagan" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-quezon-power-ltd.jpg" alt="Quezon Power Ltd" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-gmec.png" alt="GMEC" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-cbk.png" alt="CBK" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-minergy.png" alt="Minergy" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-trafigura.png" alt="Trafigura" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-fdc.png" alt="FDC" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-prime-energy.jpg" alt="Prime Energy" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-palm-concepcion-power-corp.jpg" alt="Palm Concepcion Power Corp" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-asian-terminals-inc.jpg" alt="Asian Terminals Inc" loading="lazy"></li>
-      <li><img src="assets/img/clients/client-pearl-energy.png" alt="Pearl Energy" loading="lazy"></li>
-    </ul>
-
   </div>
 </section>
 

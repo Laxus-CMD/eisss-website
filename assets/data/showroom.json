@@ -1,0 +1,103 @@
+{
+  "_note": "Manufacturer names, logos and the Bionetics link come from the existing EISSS site. Category groupings, descriptors and imagery are PROVISIONAL placeholders pending EISSS confirmation. verified:false means the product-level content has not been supplied yet.",
+  "categories": [
+    {
+      "id": "controls",
+      "name": "Controls & Automation",
+      "desc": "Control systems and automation technology for power and process plants.",
+      "image": "assets/img/photos/control-monitors.jpg"
+    },
+    {
+      "id": "measurement",
+      "name": "Measurement & Analysis",
+      "desc": "Flow measurement and analysis instrumentation.",
+      "image": "assets/img/photos/pipes.jpg"
+    },
+    {
+      "id": "flow",
+      "name": "Flow Engineering",
+      "desc": "Flow modelling and diagnostic engineering.",
+      "image": "assets/img/photos/stacks.jpg"
+    },
+    {
+      "id": "integrity",
+      "name": "Inspection & Integrity",
+      "desc": "Asset inspection, monitoring and protection.",
+      "image": "assets/img/photos/machinery.jpg"
+    }
+  ],
+  "products": [
+    {
+      "id": "bionetics",
+      "name": "Bionetics",
+      "manufacturer": "Bionetics",
+      "category": "measurement",
+      "logo": "assets/img/partners/partner-bionetics.png",
+      "image": "assets/img/photos/water.jpg",
+      "descriptor": "Flow measurement instruments · DMA",
+      "url": "https://intekflow.com/flow-measurement-instruments/",
+      "featured": true,
+      "verified": true
+    },
+    {
+      "id": "emerson",
+      "name": "Emerson",
+      "manufacturer": "Emerson",
+      "category": "controls",
+      "logo": "assets/img/partners/partner-emerson.svg_.png",
+      "image": "assets/img/photos/control-monitors.jpg",
+      "descriptor": null,
+      "url": null,
+      "featured": false,
+      "verified": false
+    },
+    {
+      "id": "curtiss-wright",
+      "name": "Curtiss-Wright",
+      "manufacturer": "Curtiss-Wright",
+      "category": "controls",
+      "logo": "assets/img/partners/partner-curtiss-wright.png",
+      "image": "assets/img/photos/control-gauges.jpg",
+      "descriptor": null,
+      "url": null,
+      "featured": false,
+      "verified": false
+    },
+    {
+      "id": "ecom",
+      "name": "ecom",
+      "manufacturer": "ecom",
+      "category": "measurement",
+      "logo": "assets/img/partners/partner-ecom.png",
+      "image": "assets/img/photos/pipes.jpg",
+      "descriptor": null,
+      "url": null,
+      "featured": false,
+      "verified": false
+    },
+    {
+      "id": "airflow-sciences",
+      "name": "Airflow Sciences",
+      "manufacturer": "Airflow Sciences Corporation",
+      "category": "flow",
+      "logo": "assets/img/partners/partner-airflow-sciences-corp.jpg",
+      "image": "assets/img/photos/stacks.jpg",
+      "descriptor": null,
+      "url": null,
+      "featured": false,
+      "verified": false
+    },
+    {
+      "id": "mistras",
+      "name": "Mistras",
+      "manufacturer": "Mistras",
+      "category": "integrity",
+      "logo": "assets/img/partners/partner-mistras.jpg",
+      "image": "assets/img/photos/machinery.jpg",
+      "descriptor": null,
+      "url": null,
+      "featured": false,
+      "verified": false
+    }
+  ]
+}

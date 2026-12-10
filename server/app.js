@@ -8,7 +8,7 @@ const sample = require('./sample-data');
 const ROOT = path.join(__dirname, '..');
 const COOKIE = 'eisss_sid';
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp' };
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp', '.json': 'application/json' };
 
 // Only these files are readable without a session (they make up the login page).
 const PUBLIC_FILES = new Set(['/assets/css/motion.css', '/assets/css/login.css', '/assets/js/login.js', '/assets/img/logo.png', '/assets/img/favicon.png', '/assets/img/photos/power-station.jpg']);
@@ -41,7 +41,7 @@ function createApp({ userStore, secureCookies = false, trustProxy = false, sessi
   function serveFile(res, rel) {
     const abs = path.normalize(path.join(ROOT, rel));
     const okAsset = abs.startsWith(path.join(ROOT, 'assets') + path.sep);
-    if (!okAsset && abs !== path.join(ROOT, 'index.html')) return send(res, 404, 'Not found');
+    if (!okAsset && abs !== path.join(ROOT, 'index.html') && abs !== path.join(ROOT, 'showroom.html')) return send(res, 404, 'Not found');
     fs.readFile(abs, (err, buf) => {
       if (err) return send(res, 404, 'Not found');
       send(res, 200, buf, {
@@ -112,6 +112,7 @@ function createApp({ userStore, secureCookies = false, trustProxy = false, sessi
 
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
     if (p === '/' || p === '/index.html') return serveFile(res, 'index.html');
+    if (p === '/showroom' || p === '/showroom.html') return serveFile(res, 'showroom.html');
     return serveFile(res, p);
   };
 
